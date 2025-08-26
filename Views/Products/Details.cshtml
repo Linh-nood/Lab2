@@ -1,0 +1,78 @@
+@model StudentManagementAsp.Models.Product
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">@ViewData["Title"]</h3>
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-warning btn-sm">
+                            <i class="fas fa-edit"></i> Chỉnh sửa
+                        </a>
+                        <a asp-action="Index" class="btn btn-secondary btn-sm">
+                            <i class="fas fa-list"></i> Danh sách
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <dl class="row">
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name):</dt>
+                                <dd class="col-sm-9">
+                                    <h5 class="text-primary">@Html.DisplayFor(model => model.Name)</h5>
+                                </dd>
+
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Price):</dt>
+                                <dd class="col-sm-9">
+                                    <h4 class="text-success">
+                                        @Html.DisplayFor(model => model.Price) VNĐ
+                                    </h4>
+                                </dd>
+
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description):</dt>
+                                <dd class="col-sm-9">
+                                    @if (!string.IsNullOrEmpty(Model.Description))
+                                    {
+                                        <p class="text-muted">@Html.DisplayFor(model => model.Description)</p>
+                                    }
+                                    else
+                                    {
+                                        <em class="text-muted">Chưa có mô tả</em>
+                                    }
+                                </dd>
+
+                                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Category):</dt>
+                                <dd class="col-sm-9">
+                                    <span class="badge bg-secondary fs-6">
+                                        @Html.DisplayFor(model => model.Category.Name)
+                                    </span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Chỉnh sửa
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.ProductId" class="btn btn-danger">
+                                <i class="fas fa-trash"></i> Xóa
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
